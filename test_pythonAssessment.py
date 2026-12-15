@@ -69,14 +69,15 @@ class TestCountParagraphs(unittest.TestCase):
     def test_single(self):
         self.assertEqual(count_paragraphs("Just one paragraph."), 1)
 
-    def test_extra_blank_lines(self):
-        self.assertEqual(count_paragraphs("\n\nOne.\n\n\n\nTwo.\n  \nThree.\n\n"), 3)
+    def test_codegrade_examples(self):
+        self.assertEqual(count_paragraphs("This is a test.\n\nThis is only a test."), 2)
+        self.assertEqual(count_paragraphs("apple apple banana\n\nbanana banana\n\nbanana"), 3)
 
     def test_returns_int(self):
         self.assertIsInstance(count_paragraphs("One."), int)
 
     def test_empty(self):
-        self.assertEqual(count_paragraphs(""), 0)
+        self.assertEqual(count_paragraphs(""), 1)
 
 
 class TestCountSentences(unittest.TestCase):

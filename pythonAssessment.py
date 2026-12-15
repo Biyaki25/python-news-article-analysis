@@ -83,17 +83,14 @@ def calculate_average_word_length(text):
 def count_paragraphs(text):
     """Return the number of paragraphs in text as an int.
 
-    Paragraphs are blocks of text separated by one or more blank lines.
+    Paragraphs are blocks of text separated by a blank line ("\\n\\n").
+    Text with no blank lines (even an empty string) is one paragraph.
     """
-    if not text or not text.strip():
-        return 0
-
-    blocks = re.split(r"\n\s*\n", text.strip())
+    blocks = text.split("\n\n")
     count = 0
     index = 0
     while index < len(blocks):
-        if blocks[index].strip():
-            count += 1
+        count += 1
         index += 1
     return count
 

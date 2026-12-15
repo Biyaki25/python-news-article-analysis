@@ -90,6 +90,10 @@ class TestCountSentences(unittest.TestCase):
     def test_no_final_punctuation(self):
         self.assertEqual(count_sentences("One. Two"), 2)
 
+    def test_codegrade_examples(self):
+        self.assertEqual(count_sentences("This is a test. This is only a test."), 2)
+        self.assertEqual(count_sentences("Hello world. How are you? I'm fine, thanks."), 3)
+
     def test_returns_int(self):
         self.assertIsInstance(count_sentences(SAMPLE), int)
 

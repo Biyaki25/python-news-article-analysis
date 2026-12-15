@@ -98,17 +98,16 @@ def count_paragraphs(text):
 def count_sentences(text):
     """Return the number of sentences in text as an int.
 
-    A sentence ends with '.', '!' or '?' (a run like '?!' or '...' counts
-    once). Trailing text with no end punctuation also counts as a sentence.
+    A new sentence starts wherever '.', '!' or '?' is followed by a space.
+    An empty string has 0 sentences.
     """
-    if not text or not text.strip():
+    if len(text) == 0:
         return 0
 
-    pieces = re.split(r"[.!?]+", text)
+    sentences = re.split(r"(?<=[.!?]) +", text)
     count = 0
-    for piece in pieces:
-        if piece.strip():
-            count += 1
+    for sentence in sentences:
+        count += 1
     return count
 
 
